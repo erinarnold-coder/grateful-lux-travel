@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -12,25 +12,20 @@ const navLinks = [
 ];
 
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Close menu on route change (clicking a link)
   const closeMenu = () => setMenuOpen(false);
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled || menuOpen
-          ? "bg-[var(--color-cream)] shadow-[0_1px_0_var(--color-border)]"
-          : "bg-transparent"
-      }`}
+      style={{
+        background: "var(--color-cream)",
+        borderBottom: "1px solid var(--color-border)",
+        position: "fixed",
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 50,
+      }}
     >
       <div
         className="container flex items-center justify-between"
@@ -49,55 +44,80 @@ export default function Header() {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden lg:flex items-center gap-8" aria-label="Main navigation">
+        <nav
+          className="hidden lg:flex items-center gap-8"
+          aria-label="Main navigation"
+        >
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="eyebrow text-[var(--color-navy)] hover:text-[var(--color-teal)] transition-colors"
+              style={{
+                fontFamily: "var(--font-sans)",
+                fontSize: "0.9rem",
+                color: "var(--color-navy)",
+                textDecoration: "none",
+                transition: "color 0.2s ease",
+              }}
+              onMouseEnter={(e) =>
+                ((e.currentTarget as HTMLElement).style.color =
+                  "var(--color-teal)")
+              }
+              onMouseLeave={(e) =>
+                ((e.currentTarget as HTMLElement).style.color =
+                  "var(--color-navy)")
+              }
             >
               {link.label}
             </Link>
           ))}
-          <Link href="/intake-form" className="btn btn-primary ml-4">
-            Let&apos;s Begin
-          </Link>
         </nav>
 
         {/* Mobile hamburger */}
         <button
-          className="lg:hidden flex flex-col gap-[5px] p-2 min-h-[44px] min-w-[44px] items-center justify-center"
+          className="lg:hidden flex flex-col gap-[5px] p-2"
+          style={{ minHeight: "44px", minWidth: "44px", alignItems: "center", justifyContent: "center" }}
           onClick={() => setMenuOpen((v) => !v)}
           aria-expanded={menuOpen}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
         >
           <span
-            className={`block w-6 h-0.5 bg-[var(--color-navy)] transition-all duration-300 ${
-              menuOpen ? "rotate-45 translate-y-[7px]" : ""
-            }`}
+            className="block w-6 h-0.5 transition-all duration-300"
+            style={{
+              background: "var(--color-navy)",
+              transform: menuOpen ? "rotate(45deg) translateY(7px)" : "none",
+            }}
           />
           <span
-            className={`block w-6 h-0.5 bg-[var(--color-navy)] transition-all duration-300 ${
-              menuOpen ? "opacity-0" : ""
-            }`}
+            className="block w-6 h-0.5 transition-all duration-300"
+            style={{
+              background: "var(--color-navy)",
+              opacity: menuOpen ? 0 : 1,
+            }}
           />
           <span
-            className={`block w-6 h-0.5 bg-[var(--color-navy)] transition-all duration-300 ${
-              menuOpen ? "-rotate-45 -translate-y-[7px]" : ""
-            }`}
+            className="block w-6 h-0.5 transition-all duration-300"
+            style={{
+              background: "var(--color-navy)",
+              transform: menuOpen ? "rotate(-45deg) translateY(-7px)" : "none",
+            }}
           />
         </button>
       </div>
 
-      {/* Mobile menu drawer */}
+      {/* Mobile drawer */}
       <div
-        className={`lg:hidden overflow-hidden transition-all duration-300 ${
-          menuOpen ? "max-h-96 border-t border-[var(--color-border)]" : "max-h-0"
-        }`}
-        style={{ background: "var(--color-cream)" }}
+        style={{
+          overflow: "hidden",
+          maxHeight: menuOpen ? "20rem" : "0",
+          transition: "max-height 0.3s ease",
+          borderTop: menuOpen ? "1px solid var(--color-border)" : "none",
+          background: "var(--color-cream)",
+        }}
+        className="lg:hidden"
       >
         <nav
-          className="flex flex-col px-6 py-6 gap-6"
+          className="flex flex-col px-6 py-6 gap-5"
           aria-label="Mobile navigation"
         >
           {navLinks.map((link) => (
@@ -105,18 +125,16 @@ export default function Header() {
               key={link.href}
               href={link.href}
               onClick={closeMenu}
-              className="eyebrow text-[var(--color-navy)] hover:text-[var(--color-teal)] transition-colors"
+              style={{
+                fontFamily: "var(--font-sans)",
+                fontSize: "0.95rem",
+                color: "var(--color-navy)",
+                textDecoration: "none",
+              }}
             >
               {link.label}
             </Link>
           ))}
-          <Link
-            href="/intake-form"
-            onClick={closeMenu}
-            className="btn btn-primary w-full text-center mt-2"
-          >
-            Let&apos;s Begin
-          </Link>
         </nav>
       </div>
     </header>
