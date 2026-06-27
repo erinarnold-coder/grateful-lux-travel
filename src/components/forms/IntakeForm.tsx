@@ -54,7 +54,7 @@ export default function IntakeForm() {
   const onSubmit = async (data: FormData) => {
     setServerError("");
     try {
-      const res = await fetch("https://formspree.io/f/erinarnold232@gmail.com", {
+      const res = await fetch("https://formspree.io/f/xgojyvgw", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
