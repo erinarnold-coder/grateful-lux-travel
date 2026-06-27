@@ -1,26 +1,218 @@
 @import "tailwindcss";
 
+/* ─── Design Tokens ─────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-navy:        #3A3F5C;
+  --color-navy-dark:   #2E3357;
+  --color-navy-light:  #4E5470;
+  --color-teal:        #7BA8A0;
+  --color-teal-dark:   #5E8A82;
+  --color-teal-light:  #A4C5C0;
+  --color-cream:       #F8F6F1;
+  --color-cream-dark:  #EEE9E0;
+  --color-white:       #FFFFFF;
+  --color-body:        #4A5568;
+  --color-muted:       #6B7280;
+  --color-border:      #DDD8CE;
+
+  --section-y: clamp(4rem, 8vw, 8rem);
+  --section-x: clamp(1.25rem, 5vw, 5rem);
+  --container: 1280px;
+  --container-narrow: 860px;
 }
 
+/* ─── Tailwind theme extension ───────────────────────────────────── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy:       var(--color-navy);
+  --color-navy-dark:  var(--color-navy-dark);
+  --color-teal:       var(--color-teal);
+  --color-teal-dark:  var(--color-teal-dark);
+  --color-teal-light: var(--color-teal-light);
+  --color-cream:      var(--color-cream);
+  --color-cream-dark: var(--color-cream-dark);
+  --color-border:     var(--color-border);
+  --color-body:       var(--color-body);
+  --color-muted:      var(--color-muted);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Base reset ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  /* Respect OS font-size preference — never override with px on html */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-cream);
+  color: var(--color-body);
+  font-family: var(--font-sans, 'DM Sans', system-ui, sans-serif);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Typography scale (fluid — clamp respects user font-size prefs) */
+h1 {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(2.2rem, 5vw, 4.8rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--color-navy-dark);
+}
+h2 {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(1.8rem, 3.5vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-navy-dark);
+}
+h3 {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(1.3rem, 2.5vw, 2rem);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--color-navy);
+}
+p {
+  font-family: var(--font-sans, 'DM Sans', system-ui, sans-serif);
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.75;
+  color: var(--color-body);
+}
+
+/* ─── Utility classes ─────────────────────────────────────────────── */
+.eyebrow {
+  font-family: var(--font-sans, 'DM Sans', system-ui, sans-serif);
+  font-size: clamp(0.65rem, 1vw, 0.75rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-teal);
+}
+
+.eyebrow-light {
+  font-family: var(--font-sans, 'DM Sans', system-ui, sans-serif);
+  font-size: clamp(0.65rem, 1vw, 0.75rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-teal-light);
+}
+
+.section-wrap {
+  padding-top: var(--section-y);
+  padding-bottom: var(--section-y);
+  padding-left: var(--section-x);
+  padding-right: var(--section-x);
+}
+
+.container {
+  max-width: var(--container);
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+.container-narrow {
+  max-width: var(--container-narrow);
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+/* ─── Button styles ───────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans, 'DM Sans', system-ui, sans-serif);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 0.85rem 2rem;
+  min-height: 44px; /* WCAG tap target */
+  min-width: 44px;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background-color: var(--color-teal);
+  color: var(--color-white);
+  border-color: var(--color-teal);
+}
+.btn-primary:hover {
+  background-color: var(--color-teal-dark);
+  border-color: var(--color-teal-dark);
+}
+
+.btn-ghost-light {
+  background-color: transparent;
+  color: var(--color-white);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+.btn-ghost-light:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.btn-ghost-navy {
+  background-color: transparent;
+  color: var(--color-navy);
+  border-color: var(--color-navy);
+}
+.btn-ghost-navy:hover {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+}
+
+.btn-navy {
+  background-color: var(--color-navy-dark);
+  color: var(--color-white);
+  border-color: var(--color-navy-dark);
+}
+.btn-navy:hover {
+  background-color: var(--color-navy);
+  border-color: var(--color-navy);
+}
+
+/* ─── Cards ───────────────────────────────────────────────────────── */
+.card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+/* ─── Divider ─────────────────────────────────────────────────────── */
+.divider {
+  width: 48px;
+  height: 1px;
+  background-color: var(--color-teal);
+  margin: 1.5rem 0;
+}
+.divider-center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ─── Footer link hover (avoids client-side event handlers) ─────── */
+.footer-link {
+  color: rgba(255, 255, 255, 0.65);
+  font-family: var(--font-sans, 'DM Sans', system-ui, sans-serif);
+  font-size: 0.875rem;
+  transition: color 0.2s ease;
+  text-decoration: none;
+}
+.footer-link:hover {
+  color: #ffffff;
+}
+
+/* ─── Focus styles (accessibility) ───────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 3px;
 }
